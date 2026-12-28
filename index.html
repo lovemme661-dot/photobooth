@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>찰칵부스</title>
+<meta name="description" content="폰으로 찍는 네컷 사진 부스. 배경, 필름, 액자, 굿즈, 보정을 부스 안에서 골라요. 사진은 기기 밖으로 나가지 않아요.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/app.css?v=6">
+<link rel="stylesheet" href="css/fonts.css?v=6">
+</head>
+<body>
+
+<section id="shop" class="screen">
+  <header id="title"><h1>찰칵부스</h1><span class="ver">v6</span></header>
+  <div id="shopView"><div id="rail"></div></div>
+  <footer id="shopFoot"><p id="shopDesc" aria-live="polite"></p><button class="btn main" id="enter">들어가서 찍기</button><nav id="dots" aria-label="부스 넘기기"></nav></footer>
+</section>
+
+<section id="booth" class="screen night" hidden>
+  <canvas id="view" aria-label="거울 화면"></canvas>
+  <div id="strips" aria-hidden="true"></div>
+  <header class="top">
+    <button class="glass ib" id="exit" data-i="back" aria-label="매장으로 나가기"><span>나가기</span></button>
+    <div id="lens" aria-hidden="true"><i></i><span id="lensText">여기 렌즈</span></div>
+    <button class="glass ib" id="mute" data-i="sound" aria-pressed="false"><span>소리</span></button>
+  </header>
+  <div id="zoom" class="side" role="group" aria-label="확대">
+    <button class="glass" data-z="2">2x</button><button class="glass" data-z="1.5">1.5x</button><button class="glass" data-z="1" aria-pressed="true">1x</button><button class="glass" data-z="group">단체</button>
+  </div>
+  <div id="num" aria-live="assertive"></div>
+  <div id="shootInfo" hidden><b id="left"></b><span id="tip" hidden></span><em id="tapHint">화면을 누르면 바로 찍어요</em></div>
+  <div id="sheets" hidden></div>
+  <div id="dock" class="glass">
+    <div id="five">
+      <div id="tray" hidden></div>
+      <nav id="tabs"></nav>
+    </div>
+    <div id="opts" class="glass" hidden>
+      <button class="chip" id="followBtn" data-i="follow" aria-pressed="true"><span>얼굴 따라가기</span></button>
+      <button class="chip" id="poseBtn" data-i="pose" aria-pressed="true"><span>포즈 추천</span></button>
+    </div>
+    <div id="shutterRow">
+      <div class="pair">
+        <button class="round" id="secBtn" data-i="timer" aria-label="타이머 시간 바꾸기"><span id="secText">5초</span></button>
+        <button class="round" id="setBtn" data-i="gear" aria-expanded="false"><span>설정</span></button>
+      </div>
+      <button id="go" aria-label="촬영 시작"><i></i></button>
+      <div class="pair end"><button class="round" id="mini" aria-label="고른 액자 보기"></button></div>
+    </div>
+  </div>
+  <div class="panel" id="wait" hidden><h2>카메라를 켜는 중</h2><p>'허용'을 누르면 바로 내 모습이 보여요</p><button class="btn" id="noCam">카메라 없이 사진으로 만들기</button></div>
+  <div class="panel" id="fall" hidden>
+    <h2 id="fallTitle">사진으로 찍을게요</h2>
+    <p id="fallText"></p>
+    <label class="btn main big filebtn"><span id="phoneText">폰 카메라로 찍기</span><input type="file" id="phonecam" accept="image/*" capture="user"></label>
+    <label class="btn big filebtn">사진 고르기<input type="file" id="upload" accept="image/*" multiple></label>
+    <button class="btn main big" id="filesDone" hidden>이 사진으로 만들기</button>
+    <button class="btn" id="camAgain">카메라 다시 켜기</button>
+  </div>
+</section>
+
+<section id="picker" class="screen" hidden>
+  <header class="bar"><button class="btn" id="reshoot">다시 찍기</button><h2>컷 고르기 <span id="pickCount"></span></h2></header>
+  <div id="pickBody">
+    <div id="pickPrev"><canvas id="preview" aria-label="완성될 모습"></canvas></div>
+    <div id="pickSide">
+      <p id="pickHint">잘 나온 컷을 먼저 골라 뒀어요. 눌러서 바꿔요.</p>
+      <div id="grid"></div>
+      <div class="foot"><button class="btn main" id="toEdit">이 컷으로 꾸미기</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="deco" class="screen night" hidden>
+  <header class="bar"><button class="btn glass" id="toPick">컷 바꾸기</button><h2>꾸미기</h2><button class="btn main" id="toDone">완성</button></header>
+  <div id="work">
+    <div class="stage" id="stage">
+      <canvas id="sheet" aria-label="완성될 사진"></canvas>
+      <canvas id="edit" width="600" height="800" aria-label="보정할 사진" hidden></canvas>
+      <div id="mlmsg" hidden></div>
+      <button class="glass" id="hold" hidden>누르는 동안 원본</button>
+      <button class="glass" id="zoomOut" hidden>원래 크기</button>
+    </div>
+    <div id="ddock" class="glass">
+      <div id="detail" hidden>
+        <div class="row between"><b>자세히 보정</b><button class="chip" id="detailClose">닫기</button></div>
+        <div id="shotsel"></div>
+        <div id="owners" class="chips" hidden></div>
+        <div class="chips" id="parts"></div>
+        <div class="chips" id="sideSel" hidden></div>
+        <div id="sliders"></div>
+        <div class="chips"><button class="chip" id="undo">되돌리기</button><button class="chip" id="resetPart">이 부위 초기화</button><button class="chip" id="resetAll">전체 초기화</button><button class="chip" id="applyAll">모든 컷에 적용</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="done" class="screen" hidden>
+  <header class="bar"><button class="btn" id="backDeco">더 꾸미기</button><h2>완성</h2><button class="btn" id="home">처음으로</button></header>
+  <div id="doneBody">
+    <div id="printer"><div id="slot"></div><div id="photoBox"><img id="result" alt="완성된 사진" hidden><canvas id="reel" hidden aria-label="움직이는 네컷"></canvas></div></div>
+    <div id="dbar">
+      <p id="saveMsg" role="status"></p>
+      <button class="btn main big" id="save" disabled>사진 저장 · 공유</button>
+      <div class="row"><button class="btn" id="save46">4×6 인화용</button><button class="btn" id="saveCuts">한 컷씩</button><button class="btn" id="motion">움직이는 네컷</button><button class="btn" id="again">다시 찍기</button></div>
+    </div>
+  </div>
+</section>
+
+<div id="hand" hidden><p id="handMsg"></p><div id="handImgs"></div><button class="btn" id="handClose">닫기</button></div>
+<div id="flash"></div>
+<div id="inapp" hidden><span id="inappText"></span><button id="inappClose" class="btn">닫기</button></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="js/props_data.js?v=6"></script>
+<script src="js/snd.js?v=6"></script>
+<script src="js/ml.js?v=6"></script>
+<script src="js/matte.js?v=6"></script>
+<script src="js/engine.js?v=6"></script>
+<script src="js/aerial.js?v=6"></script>
+<script src="js/retouch.js?v=6"></script>
+<script src="js/beauty.js?v=6"></script>
+<script src="js/frames.js?v=6"></script>
+<script src="js/props.js?v=6"></script>
+<script src="js/multi.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
+</body>
+</html>
